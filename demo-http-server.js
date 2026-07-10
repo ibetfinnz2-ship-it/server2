@@ -1,12 +1,20 @@
 const http = require('http');
 const hostname = 'localhost';
 const port = 3000;
-const server = http.createServer((req, res) =>{
-    res.statusCode = 200;
-    res.setHeader('Content-Type', 'text/plain');
-    res.end ('Hello, World1\n')
+
+const server = http.createServer((req, res) => {
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'text/plain');
+
+  if (req.url === '/about') {
+    res.end('Acout Page\n'); // แนะนำให้แก้เป็น 'About Page\n' ครับ
+  } else if (req.url === '/contact') {
+    res.end('Contact Page\n');
+  } else {
+    res.end('Hello, World!\n');
+  }
 });
 
 server.listen(port, hostname, () => {
-    console.Consolelog('Server running at http://${hostname}:${port}/');
+  console.log(`Server running at http://${hostname}:${port}/`);
 });
