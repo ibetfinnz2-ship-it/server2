@@ -1,16 +1,27 @@
 const http = require('http');
+
 const hostname = 'localhost';
 const port = 3000;
 
 const server = http.createServer((req, res) => {
-  res.statusCode = 200;
-  res.setHeader('Content-Type', 'text/plain');
-
   if (req.url === '/about') {
-    res.end('Acout Page\n'); // แนะนำให้แก้เป็น 'About Page\n' ครับ
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/plain');
+    res.end('About Page\n');
   } else if (req.url === '/contact') {
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/plain');
     res.end('Contact Page\n');
+  } else if (req.url === '/api') {
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'application/json');
+    const data = {
+      message: 'Hello from API',
+      timestamp: new Date().toISOString()
+    };
+    res.end(JSON.stringify(data));
   } else {
+    res.statusCode = 200;
     res.end('Hello, World!\n');
   }
 });
